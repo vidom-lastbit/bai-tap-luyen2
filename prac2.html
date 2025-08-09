@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Luyện tập mảng 02</title>
+</head>
+<body>
+    <!-- Bài 1 -->
+    <label>Bài 1: In mảng 2 chiều</label>
+    <button onclick="bai1()">Hiển thị</button>
+    <div id="out1" class="output"></div>
+
+    <!-- Bài 2 -->
+    <label>Bài 2: Đảo ngược mảng ký tự</label>
+    <input type="text" id="input2" placeholder="Nhập ký tự cách nhau bằng dấu phẩy">
+    <button onclick="bai2()">Hiển thị</button>
+    <div id="out2" class="output"></div>
+
+    <!-- Bài 3 -->
+    <label>Bài 3: Đếm ký tự số trong mảng</label>
+    <input type="text" id="input3" placeholder="Nhập ký tự cách nhau bằng dấu phẩy">
+    <button onclick="bai3()">Hiển thị</button>
+    <div id="out3" class="output"></div>
+
+    <!-- Bài 4 -->
+    <label>Bài 4: Đếm số từ trong chuỗi</label>
+    <input type="text" id="input4" placeholder="Nhập chuỗi">
+    <button onclick="bai4()">Hiển thị</button>
+    <div id="out4" class="output"></div>
+
+    <!-- Bài 5 -->
+    <label>Bài 5: So sánh hai chuỗi</label>
+    <input type="text" id="input5a" placeholder="Chuỗi thứ nhất">
+    <input type="text" id="input5b" placeholder="Chuỗi thứ hai">
+    <button onclick="bai5()">Hiển thị</button>
+    <div id="out5" class="output"></div>
+
+    <!-- Bài 6 -->
+    <label>Bài 6: Thay thế ký tự '-' bằng '_'</label>
+    <input type="text" id="input6" placeholder="Nhập ký tự cách nhau bằng dấu phẩy">
+    <button onclick="bai6()">Hiển thị</button>
+    <div id="out6" class="output"></div>
+
+    <script>
+        // Bài 1
+        function bai1() {
+            let a = [
+                [1, 2, 1, 24],
+                [8, 11, 9, 4],
+                [7, 0, 7, 27],
+                [7, 4, 28, 14],
+                [3, 10, 26, 7]
+            ];
+            let result = '';
+            for (let i = 0; i < a.length; i++) {
+                result += `row ${i}<br>`;
+                for (let j = 0; j < a[i].length; j++) {
+                    result += ` ${a[i][j]}<br>`;
+                }
+            }
+            document.getElementById("out1").innerHTML = result;
+        }
+
+        // Bài 2
+        function bai2() {
+            let str = document.getElementById("input2").value;
+            let reversedStr = str.split('').reverse().join('');
+            document.getElementById("out2").innerText = reversedStr;
+        }
+
+        // Bài 3
+        function bai3() {
+            let str = document.getElementById("input3").value;
+            const matches = str.match(/\d/g);
+            const count = matches ? matches.length : 0;
+            document.getElementById("out3").innerText = `Có ${count} ký tự số trong chuỗi.`;
+        }
+
+        // Bài 4
+        function bai4() {
+            let str = document.getElementById("input4").value.trim();
+            if (str === "") {
+                document.getElementById("out4").innerText = `Số từ trong chuỗi là: 0`;
+                return;
+            }
+            let words = str.split(/\s+/);
+            document.getElementById("out4").innerText = `Số từ trong chuỗi là: ${words.length}`;
+        }
+
+        // Bài 5
+        function bai5() {
+            let str1 = document.getElementById("input5a").value;
+            let str2 = document.getElementById("input5b").value;
+            let result = (str1 === str2) ? "Hai chuỗi giống nhau." : "Hai chuỗi khác nhau.";
+            document.getElementById("out5").innerText = result;
+        }
+        // Bài 6
+        function bai6() {
+            let str = document.getElementById("input6").value;
+            let replacedStr = str.replaceAll('-', '_');
+            document.getElementById("out6").innerText = `Chuỗi sau khi thay thế: ${replacedStr}`;
+        }
+    </script>
+</body>
+</html>
